@@ -132,25 +132,109 @@
         footer {
             background: var(--primary);
             color: white;
-            padding: 3rem 4rem 2rem;
-            margin-top: 4rem;
+            padding: 4rem 4rem 3rem;
         }
 
         .footer-content {
-            max-width: 900px;
+            max-width: 1400px;
             margin: 0 auto;
-            text-align: center;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
         }
 
-        .footer-content a {
-            color: rgba(255, 255, 255, 0.6);
-            margin: 0 1rem;
+        .footer-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
         }
 
-        .footer-content a:hover {
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .footer-section a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
             color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        footer {
+            margin-top: 4rem;
+        }
+
+        footer a:hover {
+            text-decoration: none;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: 3rem 1.5rem 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .footer-bottom a {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -234,13 +318,29 @@
 
     <footer>
         <div class="footer-content">
-            <p>© <span class="copyright-year">2026</span> Soup Joumou Interactive LLC. All rights reserved.<script>document.querySelectorAll(".copyright-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script></p>
-            <p>
+            <div>
+                <div class="footer-brand">Soup Joumou Interactive</div>
+                <p class="footer-tagline">Building the next generation of productivity and value-focused software tools.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="index.html#about">About</a>
+                <a href="index.html#portfolio">Portfolio</a>
+                <a href="mailto:contact@sjinteractive.com">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
                 <a href="privacy-policy.html">Privacy Policy</a>
                 <a href="terms-of-service.html">Terms of Service</a>
                 <a href="support.html">Sideline Support</a>
-                <a href="index.html">Home</a>
-            </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© <span class="copyright-year">2026</span> Soup Joumou Interactive LLC. All rights reserved.<script>document.querySelectorAll(".copyright-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script></div>
+            <div>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="terms-of-service.html">Terms</a>
+            </div>
         </div>
     </footer>
 </body>
