@@ -132,25 +132,109 @@
         footer {
             background: var(--primary);
             color: white;
-            padding: 3rem 4rem 2rem;
-            margin-top: 4rem;
+            padding: 4rem 4rem 3rem;
         }
 
         .footer-content {
-            max-width: 900px;
+            max-width: 1400px;
             margin: 0 auto;
-            text-align: center;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
         }
 
-        .footer-content a {
-            color: rgba(255, 255, 255, 0.6);
-            margin: 0 1rem;
+        .footer-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
         }
 
-        .footer-content a:hover {
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .footer-section a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
             color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        footer {
+            margin-top: 4rem;
+        }
+
+        footer a:hover {
+            text-decoration: none;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: 3rem 1.5rem 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .footer-bottom a {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -190,7 +274,7 @@
 
     <div class="content">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last Updated: December 16, 2025</p>
+        <p class="last-updated">Last Updated: December 4, 2026</p>
 
         <p>Soup Joumou Interactive LLC ("we," "us," or "our") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our websites, mobile applications, and services (collectively, the "Services").</p>
 
@@ -326,16 +410,84 @@
         </ul>
 
         <p>To exercise these rights, please contact us at the email address provided above.</p>
+        <h2 id="sideline">13. Sideline (iOS App)</h2>
+
+        <p>Sideline is an iOS app that helps people stop sports betting. This section applies to Sideline and describes what the app does with information. If it conflicts with the rest of this policy, this section controls for Sideline.</p>
+
+        <h3>What stays on your device</h3>
+        <p>The following is stored only on your device and is not sent to us or to any third party:</p>
+        <ul>
+            <li>Your screening answers</li>
+            <li>Urge button (panic) events and any optional trigger tags</li>
+            <li>Your financial goal and progress toward it</li>
+            <li>Your streak and progress</li>
+            <li>The apps and sites you chose to block</li>
+            <li>Your accountability partner's name and phone number</li>
+        </ul>
+        <p>Because this information lives only on your device, deleting the app or using "Erase my data" deletes it. We cannot restore it, and it is not backed up to our servers.</p>
+
+        <h3>Screen Time and blocking</h3>
+        <p>Sideline uses Apple's Screen Time frameworks (FamilyControls, ManagedSettings, DeviceActivity) to block the betting apps and websites you choose. Apple keeps your selections in opaque tokens that Sideline cannot read as app names or browsing history. Sideline does not collect your browsing history, and no Screen Time data leaves your device.</p>
+
+        <h3>Information we collect and why</h3>
+        <ul>
+            <li><strong>Purchase and subscription status</strong>, to unlock premium features and manage your subscription. Processed by Apple (billing) and RevenueCat (subscription management) under an anonymous app user ID. Apple handles payment; we never see your payment details.</li>
+            <li><strong>Anonymous usage events</strong>, to understand which features work. Events are structural only (for example, "screen viewed" or "onboarding step completed") and never contain your trigger tags, financial figures, screening answers, partner details, or website names. They are linked to the anonymous RevenueCat ID, not your name, email, or advertising identifier. We do not collect IP-based location, device vendor IDs, or carrier data through analytics, do not use the advertising identifier (IDFA), and do not track you across other companies' apps or websites. Processed by Amplitude.</li>
+            <li><strong>Requests for help resources and the blocked-websites list.</strong> The app fetches the helpline list and the list of betting websites to block so they stay current without an app update. The request carries no account, ID, or personal information. Like any web request, it exposes your IP address and device type to the host. Processed by Supabase (our database host).</li>
+            <li><strong>Site suggestions (optional).</strong> If you use "Suggest a site", we receive only the site you typed, the optional note you wrote, and the app version. Nothing identifies you. A suggestion never blocks anything by itself. Stored in Supabase.</li>
+        </ul>
+        <p>Sideline does not include crash-reporting or advertising SDKs. We do not sell your personal information, and we do not use it for advertising.</p>
+
+        <h3>Accountability partners</h3>
+        <p>You can add one accountability partner by entering a name (optional) and phone number, or by picking a number from your contacts. Sideline stores them only on your device; we do not receive, store, or send them, and Sideline does not contact your partner. If you add a partner, then while protection is on, turning protection off, removing apps or sites from your block list, or changing or removing your partner first opens a text message to your partner in Apple's Messages app. You see the message, can edit it, and send it yourself; the change happens only after you send it. The message is handled by Messages and your carrier, not by us. Choosing a number uses Apple's contact picker, so Sideline does not get access to your address book.</p>
+
+        <h3>Service providers</h3>
+        <p>We use these providers to run Sideline: Apple (App Store, payments, Screen Time), RevenueCat (subscriptions), Supabase (database hosting), and Amplitude (analytics). They process data only to provide their services to us.</p>
+
+        <h3>Retention</h3>
+        <p>On-device data stays until you delete it. Site suggestions are kept until we have reviewed them and then deleted or kept only as part of the public blocklist. Anonymous analytics and subscription records are kept by Amplitude and RevenueCat for as long as needed to operate and improve Sideline, or as required by law. Supabase server logs, which may include IP addresses, are kept only for the host's standard short log period.</p>
+
+        <h3>Deleting your data</h3>
+        <ul>
+            <li>Use "Erase my data" in Sideline's settings, or delete the app, to remove everything stored on your device.</li>
+            <li>To delete analytics or subscription records associated with your anonymous ID, email <a href="mailto:contact@sjinteractive.com">contact@sjinteractive.com</a>. We will respond within 30 days.</li>
+        </ul>
+
+        <h3>Age</h3>
+        <p>Sideline is intended for adults 18 and older. We do not knowingly collect information from anyone under 18.</p>
+
+        <h3>Not medical advice</h3>
+        <p>Sideline is a self-help tool. It is not a medical device, does not diagnose any condition, and is not a substitute for professional treatment. If you need support in the US, call or text the National Problem Gambling Helpline at 1-800-MY-RESET (1-800-697-3738). If you are in crisis, call or text 988.</p>
+
+        <h3>Contact</h3>
+        <p>Questions about Sideline and privacy: <a href="mailto:contact@sjinteractive.com">contact@sjinteractive.com</a>. Support: <a href="support.html">Sideline Support</a>.</p>
     </div>
 
     <footer>
         <div class="footer-content">
-            <p>© 2025 Soup Joumou Interactive LLC. All rights reserved.</p>
-            <p>
+            <div>
+                <div class="footer-brand">Soup Joumou Interactive</div>
+                <p class="footer-tagline">Building the next generation of productivity and value-focused software tools.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="index.html#about">About</a>
+                <a href="index.html#portfolio">Portfolio</a>
+                <a href="mailto:contact@sjinteractive.com">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
                 <a href="privacy-policy.html">Privacy Policy</a>
                 <a href="terms-of-service.html">Terms of Service</a>
-                <a href="index.html">Home</a>
-            </p>
+                <a href="support.html">Sideline Support</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© <span class="copyright-year">2026</span> Soup Joumou Interactive LLC. All rights reserved.<script>document.querySelectorAll(".copyright-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script></div>
+            <div>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="terms-of-service.html">Terms</a>
+            </div>
         </div>
     </footer>
 </body>
